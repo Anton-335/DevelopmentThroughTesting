@@ -7,7 +7,6 @@ public class PhoneBook {
 
     public int add(String name, String number) {
         if (nameToNumber.containsKey(name)) {
-            // Имя уже существует — не добавляем
             return nameToNumber.size();
         }
         nameToNumber.put(name, number);
@@ -16,6 +15,6 @@ public class PhoneBook {
     }
 
     public String findByNumber(String number) {
-        return null;
+        return numberToName.get(number);
     }
 }
