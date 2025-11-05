@@ -26,4 +26,19 @@ class PhoneBookTest {
         assertEquals(1, count);
     }
 
+    @Test
+    public void shouldFindNameByNumber() {
+        PhoneBook phoneBook = new PhoneBook();
+        phoneBook.add("Ivan", "123");
+        String name = phoneBook.findByNumber("123");
+        assertEquals("Ivan", name);
+    }
+
+    @Test
+    public void shouldReturnNullWhenNumberNotFound() {
+        PhoneBook phoneBook = new PhoneBook();
+        String name = phoneBook.findByNumber("999");
+        assertNull(name);
+    }
+
 }
